@@ -138,6 +138,12 @@
     <string name="settings_auth_private_key">Private Key</string>
     <string name="settings_auth_password">Password</string>
     <string name="settings_private_key_label">OpenSSH / PEM Private Key</string>
+    <string name="settings_socket_help">Run aniflow check on the server to find the socket path.</string>
+    <string name="settings_generate_key">Generate Ed25519 key on this device</string>
+    <string name="settings_copy_public_key">Copy SSH public key</string>
+    <string name="settings_public_key_copied">Public key copied</string>
+    <string name="settings_key_failed">Could not generate a key. Try again or import a private key below.</string>
+    <string name="settings_key_help">Save before leaving this screen. Use aniflow ssh-key on the server to authorize the public key. Keep the private key on this device.</string>
     <string name="settings_passphrase_label">Key Passphrase (optional)</string>
     <string name="settings_password_label">SSH Password</string>
     <string name="settings_reset_host_keys">Reset Trusted SSH Host Keys</string>

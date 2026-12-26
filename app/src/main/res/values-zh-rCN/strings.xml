@@ -138,6 +138,12 @@
     <string name="settings_auth_private_key">私钥</string>
     <string name="settings_auth_password">密码</string>
     <string name="settings_private_key_label">OpenSSH / PEM 私钥</string>
+    <string name="settings_socket_help">在服务器运行 aniflow check 查看套接字路径。</string>
+    <string name="settings_generate_key">在本机生成 Ed25519 密钥</string>
+    <string name="settings_copy_public_key">复制 SSH 公钥</string>
+    <string name="settings_public_key_copied">已复制公钥</string>
+    <string name="settings_key_failed">密钥生成失败，请重试或在下方导入私钥。</string>
+    <string name="settings_key_help">离开此页前请保存。在服务器上用 aniflow ssh-key 授权公钥，私钥留在本机。</string>
     <string name="settings_passphrase_label">私钥口令（可选）</string>
     <string name="settings_password_label">SSH 密码</string>
     <string name="settings_reset_host_keys">重置已信任的 SSH 主机密钥</string>

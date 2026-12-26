@@ -1,11 +1,14 @@
 package io.github.yuioto.anictl.ui.screens
 
 import android.Manifest
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
@@ -59,6 +62,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -78,10 +82,14 @@ import io.github.yuioto.anictl.asString
 import io.github.yuioto.anictl.data.config.ConnectionConfig
 import io.github.yuioto.anictl.data.config.ConnectionMode
 import io.github.yuioto.anictl.data.config.SshAuthMode
+import io.github.yuioto.anictl.data.config.SshDeviceKey
 import io.github.yuioto.anictl.ui.TestConnectionResult
 import io.github.yuioto.anictl.util.AppLanguage
 import io.github.yuioto.anictl.util.LocaleHelper
 import io.github.yuioto.anictl.util.findActivity
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -314,6 +322,7 @@ fun SettingsScreen(
                                 onValueChange = { remoteSocketPath = it; onResetTest() },
                                 label = { Text(stringResource(R.string.settings_ssh_socket_path)) },
                                 placeholder = { Text(ConnectionConfig.DEFAULT_SOCKET) },
+                                supportingText = { Text(stringResource(R.string.settings_socket_help)) },
                                 isError = !remoteSocketPath.trim().startsWith("/"),
                                 singleLine = true,
                                 modifier = Modifier.fillMaxWidth(),
@@ -351,6 +360,15 @@ fun SettingsScreen(
                             ) { activeAuth ->
                                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                                     if (activeAuth == SshAuthMode.PRIVATE_KEY) {
+                                        SshKeyActions(sshPrivateKey, sshPassphrase) { generated ->
+                                            if (sshPrivateKey.isBlank() && sshPassphrase.isEmpty() &&
+                                                sshAuthMode == SshAuthMode.PRIVATE_KEY && mode == ConnectionMode.SSH_UNIX_SOCKET
+                                            ) {
+                                                revealKey = false
+                                                sshPrivateKey = generated
+                                                onResetTest()
+                                            }
+                                        }
                                         OutlinedTextField(
                                             value = sshPrivateKey,
                                             onValueChange = { sshPrivateKey = it; onResetTest() },
@@ -596,5 +614,59 @@ fun SettingsScreen(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun SshKeyActions(privateKey: String, passphrase: String, onGenerated: (String) -> Unit) {
+    if (passphrase.isNotEmpty()) return
+    val context = LocalContext.current
+    if (privateKey.isBlank()) {
+        val scope = rememberCoroutineScope()
+        var generating by remember { mutableStateOf(false) }
+        var failed by remember { mutableStateOf(false) }
+        FilledTonalButton(
+            modifier = Modifier.fillMaxWidth(),
+            enabled = !generating,
+            onClick = {
+                generating = true
+                failed = false
+                scope.launch {
+                    val key = withContext(Dispatchers.Default) {
+                        runCatching { SshDeviceKey.generate() }.getOrNull()
+                    }
+                    generating = false
+                    if (key == null) failed = true else onGenerated(key)
+                }
+            },
+        ) {
+            Text(stringResource(R.string.settings_generate_key))
+        }
+        if (failed) ErrorNotice(stringResource(R.string.settings_key_failed))
+        return
+    }
+
+    var publicKey by remember(privateKey) { mutableStateOf<String?>(null) }
+    LaunchedEffect(privateKey) {
+        publicKey = withContext(Dispatchers.Default) { SshDeviceKey.publicKey(privateKey) }
+    }
+    publicKey?.let { key ->
+        FilledTonalButton(
+            modifier = Modifier.fillMaxWidth(),
+            onClick = {
+                val clipboard = context.getSystemService(ClipboardManager::class.java)
+                clipboard.setPrimaryClip(ClipData.newPlainText("Anictl SSH public key", key))
+                if (Build.VERSION.SDK_INT < 33) {
+                    Toast.makeText(context, R.string.settings_public_key_copied, Toast.LENGTH_SHORT).show()
+                }
+            },
+        ) {
+            Text(stringResource(R.string.settings_copy_public_key))
+        }
+        Text(
+            stringResource(R.string.settings_key_help),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
