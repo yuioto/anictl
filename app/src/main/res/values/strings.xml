@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">anictl</string>
+
+    <!-- Navigation -->
+    <string name="tab_overview">Overview</string>
+    <string name="tab_torrents">Torrents</string>
+    <string name="tab_guard">Guard</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Common -->
+    <string name="action_refresh">Refresh</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_back">Back</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_test">Test</string>
+    <string name="action_evaluate">Evaluate</string>
+    <string name="action_open_settings">Open Settings</string>
+    <string name="prompt_configure_first">Configure your daemon connection in Settings first.</string>
+
+    <!-- Overview -->
+    <string name="unconfigured_ssh">SSH (unconfigured)</string>
+    <string name="unconfigured_http">HTTP (unconfigured)</string>
+    <string name="mode_ssh_unix_socket">SSH · Unix Socket</string>
+    <string name="mode_direct_http">HTTP/HTTPS</string>
+    <string name="connect_card_title">Connect to aniflow daemon</string>
+    <string name="connect_card_body">Configure SSH Unix socket forwarding or a direct HTTP/HTTPS endpoint in Settings to monitor and manage your anime daemon.</string>
+    <string name="updated_at">Updated %1$s</string>
+    <string name="storage_title">Storage</string>
+    <string name="storage_used_pct">%1$.1f%% used</string>
+    <string name="metric_effective_free">Effective Free</string>
+    <string name="metric_managed">Managed</string>
+    <string name="metric_committed">Committed</string>
+    <string name="speed_download_10s">Download (10s)</string>
+    <string name="speed_upload_10s">Upload (10s)</string>
+    <string name="kpi_downloading">Downloading</string>
+    <string name="kpi_seeding">Seeding</string>
+    <string name="kpi_active_bans">Active Bans</string>
+    <string name="policy_dry_run_title">Policy Dry-Run</string>
+    <string name="policy_dry_run_empty">No actions planned on this tick.</string>
+    <string name="plan_result_count">Planned actions · %1$d</string>
+    <string name="plan_failed">Plan failed</string>
+    <string name="feeds_refresh_title">RSS Subscriptions</string>
+    <string name="action_refresh_feeds">Refresh</string>
+    <string name="feeds_refresh_result">Feeds checked %1$d · New downloads %2$d</string>
+    <string name="feeds_refresh_result_with_errors">Feeds checked %1$d · New downloads %2$d · Errors %3$d</string>
+    <string name="feeds_refresh_failed">Failed to refresh feeds</string>
+
+    <!-- Torrents -->
+    <string name="torrents_title">Torrents</string>
+    <string name="filter_all">All</string>
+    <string name="filter_downloading">Downloading</string>
+    <string name="filter_seeding">Seeding</string>
+    <string name="filter_paused">Paused</string>
+    <string name="filter_history">History</string>
+    <string name="search_torrents_placeholder">Search title, fansub, or hash</string>
+    <string name="torrents_empty">No torrents recorded</string>
+    <string name="torrents_no_match">No matching torrents</string>
+    <string name="torrents_section_active">Active (%1$d)</string>
+    <string name="torrents_section_history">History (%1$d)</string>
+    <string name="history_added_at">Added: %1$s</string>
+    <string name="history_deleted_at">Removed: %1$s</string>
+    <string name="history_reason">Reason: %1$s</string>
+    <string name="history_transfer">Up %1$s · Down %2$s · R %3$.2f</string>
+    <string name="state_meta">META</string>
+    <string name="state_downloading">DOWNLOADING</string>
+    <string name="state_seeding">SEEDING</string>
+    <string name="state_paused">PAUSED</string>
+    <string name="state_deleting">DELETING</string>
+    <string name="state_dropped">DROPPED</string>
+    <string name="state_deleted">DELETED</string>
+
+    <!-- Guard -->
+    <string name="guard_title">Peer Guard</string>
+    <string name="guard_subtitle">Peers %1$d · Bans %2$d</string>
+    <string name="guard_static_rules">Blocked ranges %1$d · Subscriptions %2$d</string>
+    <string name="guard_tab_peers">Peers (%1$d)</string>
+    <string name="guard_tab_bans">Bans (%1$d)</string>
+
+    <string name="guard_empty_title">No active bans</string>
+
+    <string name="guard_peers_empty_title">No connected peers</string>
+    <string name="guard_peers_empty_subtitle">Peers will appear here while downloading or seeding.</string>
+    <string name="guard_rule_all">All</string>
+    <string name="guard_rule_blacklist">Blacklist</string>
+    <string name="guard_rule_progress">Progress Cheat</string>
+    <string name="guard_rule_multidial">Multi-Dial</string>
+    <string name="guard_rule_other">Other</string>
+    <string name="guard_banned_at">Banned: %1$s</string>
+    <string name="guard_expires_at">Expires: %1$s</string>
+    <string name="guard_expires_permanent">Expires: permanent</string>
+    <string name="peer_seed_badge">SEED</string>
+    <string name="peer_unknown_client">Unknown client</string>
+    <string name="peer_regressed_badge">REGRESSED</string>
+    <string name="peer_total_ip_meta">Total up to IP: %1$s · Reconnects: %2$d</string>
+    <string name="detail_peers_section">Connected Peers (%1$d)</string>
+
+    <!-- Torrent Detail -->
+    <string name="detail_not_found">Torrent not found</string>
+    <string name="detail_section_transfer">Transfer &amp; Speed Windows</string>
+    <string name="detail_dl_windows">DL 10s / 1m</string>
+    <string name="detail_ul_windows">UL 10s / 1m / 5m</string>
+    <string name="detail_uploaded_downloaded">Uploaded / Downloaded</string>
+    <string name="detail_age_seed_idle">Age / Seed Age / Idle</string>
+    <string name="detail_pieces">Pieces</string>
+    <string name="detail_pieces_value">%1$d / %2$d (pending %3$d)</string>
+    <string name="detail_peers">Peers</string>
+    <string name="detail_peers_value">Active connections %1$d · unique addresses %2$d · half-open %3$d · seeders %4$d</string>
+    <string name="detail_section_metadata">Metadata</string>
+    <string name="detail_feed">Feed</string>
+    <string name="detail_directory">Directory</string>
+    <string name="detail_anime">Anime</string>
+    <string name="detail_fansub_episode">Fansub / Episode</string>
+    <string name="detail_format">Format</string>
+    <string name="detail_tags">Tags</string>
+    <string name="detail_section_facts">Facts</string>
+    <string name="detail_files_count">Files (%1$d)</string>
+    <string name="detail_patch_facts_title">Patch Facts JSON</string>
+    <string name="detail_patch_facts_hint">Enter a JSON object. Saving adds or replaces top-level keys and keeps omitted keys.</string>
+    <string name="detail_inspect_failed">Failed to inspect torrent</string>
+    <string name="detail_invalid_json">Invalid JSON object: %1$s</string>
+    <string name="detail_facts_updated">Facts updated</string>
+    <string name="detail_patch_failed">Failed to patch facts</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Connection</string>
+    <string name="settings_encryption_note">Credentials are encrypted with Android Keystore AES-GCM.</string>
+    <string name="settings_mode_ssh">SSH Socket</string>
+    <string name="settings_mode_http">Direct HTTP</string>
+    <string name="settings_ssh_section">SSH Host &amp; Unix Socket</string>
+    <string name="settings_ssh_host">Host / IP</string>
+    <string name="settings_ssh_port">Port</string>
+    <string name="settings_ssh_user">Username</string>
+    <string name="settings_ssh_socket_path">Remote Socket Path</string>
+    <string name="settings_auth_label">Authentication</string>
+    <string name="settings_auth_private_key">Private Key</string>
+    <string name="settings_auth_password">Password</string>
+    <string name="settings_private_key_label">OpenSSH / PEM Private Key</string>
+    <string name="settings_passphrase_label">Key Passphrase (optional)</string>
+    <string name="settings_password_label">SSH Password</string>
+    <string name="settings_reset_host_keys">Reset Trusted SSH Host Keys</string>
+    <string name="settings_http_section">Direct HTTP / HTTPS Endpoint</string>
+    <string name="settings_base_url">Base URL</string>
+    <string name="settings_bearer_token">Bearer Token (optional)</string>
+    <string name="settings_http_security_note">Use HTTPS or a private VPN (e.g. Tailscale/WireGuard) when connecting directly without SSH.</string>
+    <string name="settings_auto_refresh">Auto-refresh interval (seconds, 0 = manual)</string>
+    <string name="settings_testing">Testing connection…</string>
+    <string name="settings_saved">Connection settings saved</string>
+    <string name="settings_fill_required">Please fill in all required fields</string>
+    <string name="settings_test_success">Connected · Torrents %1$d · Bans %2$d</string>
+    <string name="settings_test_failed">Connection failed</string>
+    <string name="settings_known_hosts_cleared">SSH known_hosts cleared</string>
+    <string name="settings_known_hosts_failed">Failed to clear known_hosts</string>
+    <string name="settings_language_label">Language</string>
+    <string name="language_system">System</string>
+    <string name="language_en">English</string>
+    <string name="language_zh_cn">简体中文</string>
+    <string name="action_reset">Reset</string>
+    <string name="history_not_live">Saved record only · last known state</string>
+    <string name="history_load_failed">History unavailable · %1$s</string>
+    <string name="peers_load_failed">Peer list unavailable · %1$s</string>
+    <string name="peer_connected_at">Connected %1$s</string>
+    <string name="guard_unknown">Guard status unavailable</string>
+    <string name="guard_enabled">Guard enabled</string>
+    <string name="guard_disabled">Guard disabled</string>
+    <string name="guard_dry_run">Dry run · no connections blocked</string>
+    <string name="guard_builtin_on">Built-in rules enabled</string>
+    <string name="guard_builtin_off">Built-in rules disabled</string>
+    <string name="guard_search_peers">Search IP, client, torrent or hash</string>
+    <string name="guard_search_bans">Search IP, rule or reason</string>
+    <string name="guard_no_match">No matching records</string>
+    <string name="guard_updated">Blocklist updated %1$s</string>
+    <string name="detail_limits">Limits · download / upload</string>
+    <string name="rate_unlimited">Unlimited</string>
+    <string name="rate_unchanged">Unchanged</string>
+    <string name="feeds_refresh_hint">Check for new episodes now</string>
+    <string name="feeds_empty">No RSS feeds configured</string>
+    <string name="feed_counts">Fetched %1$d · Unseen %2$d · Added %3$d</string>
+    <string name="policy_dry_run_hint">Preview manage.expr without applying it</string>
+    <string name="settings_reset_confirm">This clears saved SSH host keys for all servers. The next connection will trust the first key it receives.</string>
+    <string name="settings_show_key">Show private key</string>
+    <string name="settings_hide_key">Hide private key</string>
+    <string name="settings_save_failed">Could not save settings · %1$s</string>
+    <string name="settings_port_invalid">Enter a port from 1 to 65535.</string>
+    <string name="settings_url_invalid">Use an HTTP or HTTPS URL without credentials, query parameters or fragments.</string>
+    <string name="settings_interval_invalid">Enter a refresh interval from 0 to 300 seconds.</string>
+    <string name="local_access_hint">For SSH or HTTP servers on your local network, allow access to nearby devices.</string>
+    <string name="local_access_grant">Allow local network access</string>
+    <string name="guard_update_action">Refresh blocklists</string>
+    <string name="guard_update_partial">Failed subscriptions · %1$d. Using available rules.</string>
+    <string name="guard_update_success">Blocklists updated · Ranges %1$d</string>
+    <string name="guard_update_failed">Blocklist refresh failed · %1$s</string>
+    <string name="guard_tab_peers_pending">Peers</string>
+    <string name="feed_deferred">Deferred until a later refresh · %1$d</string>
+    <string name="state_waiting">Waiting for space</string>
+    <string name="action_preview_feeds">Preview</string>
+    <string name="feed_preview_hint">Preview checks the rules. Refresh can start downloads.</string>
+    <string name="feed_plan_counts">Preview · Fetched %1$d · Unseen %2$d · Planned %3$d</string>
+    <string name="feed_preview_result">Preview · Planned %1$d · Errors %2$d</string>
+    <string name="local_access_settings_hint">To reach servers on the local network, open app settings and allow Nearby devices under Permissions.</string>
+    <string name="local_access_settings">Open app settings</string>
+</resources>

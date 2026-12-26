@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">anictl</string>
+
+    <!-- Navigation -->
+    <string name="tab_overview">总览</string>
+    <string name="tab_torrents">任务</string>
+    <string name="tab_guard">防护</string>
+    <string name="tab_settings">设置</string>
+
+    <!-- Common -->
+    <string name="action_refresh">刷新</string>
+    <string name="action_settings">设置</string>
+    <string name="action_back">返回</string>
+    <string name="action_save">保存</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_edit">编辑</string>
+    <string name="action_test">测试</string>
+    <string name="action_evaluate">预演</string>
+    <string name="action_open_settings">前往设置</string>
+    <string name="prompt_configure_first">请先在设置中配置守护进程连接。</string>
+
+    <!-- Overview -->
+    <string name="unconfigured_ssh">SSH（未配置）</string>
+    <string name="unconfigured_http">HTTP（未配置）</string>
+    <string name="mode_ssh_unix_socket">SSH · Unix 套接字</string>
+    <string name="mode_direct_http">HTTP/HTTPS</string>
+    <string name="connect_card_title">连接到 aniflow 守护进程</string>
+    <string name="connect_card_body">在设置中配置 SSH Unix 套接字或直接 HTTP/HTTPS 地址，即可监控和管理追番下载守护进程。</string>
+    <string name="updated_at">更新于 %1$s</string>
+    <string name="storage_title">存储空间</string>
+    <string name="storage_used_pct">已用 %1$.1f%%</string>
+    <string name="metric_effective_free">可用净空间</string>
+    <string name="metric_managed">纳管总量</string>
+    <string name="metric_committed">预留空间</string>
+    <string name="speed_download_10s">下载 (10s)</string>
+    <string name="speed_upload_10s">上传 (10s)</string>
+    <string name="kpi_downloading">下载中</string>
+    <string name="kpi_seeding">做种中</string>
+    <string name="kpi_active_bans">当前封禁</string>
+    <string name="policy_dry_run_title">策略预演</string>
+    <string name="policy_dry_run_empty">本次检查无待执行动作。</string>
+    <string name="plan_result_count">预演共计划 %1$d 个动作</string>
+    <string name="plan_failed">预演失败</string>
+    <string name="feeds_refresh_title">RSS 订阅</string>
+    <string name="action_refresh_feeds">刷新订阅</string>
+    <string name="feeds_refresh_result">已刷新 %1$d 个订阅源，新增 %2$d 个任务</string>
+    <string name="feeds_refresh_result_with_errors">已刷新 %1$d 个订阅源，新增 %2$d 个，失败 %3$d 个</string>
+    <string name="feeds_refresh_failed">刷新订阅失败</string>
+
+    <!-- Torrents -->
+    <string name="torrents_title">任务</string>
+    <string name="filter_all">全部</string>
+    <string name="filter_downloading">下载中</string>
+    <string name="filter_seeding">做种中</string>
+    <string name="filter_paused">已暂停</string>
+    <string name="filter_history">历史</string>
+    <string name="search_torrents_placeholder">搜索标题、字幕组或哈希</string>
+    <string name="torrents_empty">暂无任务记录</string>
+    <string name="torrents_no_match">无匹配任务</string>
+    <string name="torrents_section_active">活跃（%1$d）</string>
+    <string name="torrents_section_history">历史记录（%1$d）</string>
+    <string name="history_added_at">添加：%1$s</string>
+    <string name="history_deleted_at">移除：%1$s</string>
+    <string name="history_reason">原因：%1$s</string>
+    <string name="history_transfer">上传 %1$s · 下载 %2$s · R %3$.2f</string>
+    <string name="state_meta">元数据</string>
+    <string name="state_downloading">下载中</string>
+    <string name="state_seeding">做种中</string>
+    <string name="state_paused">已暂停</string>
+    <string name="state_deleting">删除中</string>
+    <string name="state_dropped">已移除</string>
+    <string name="state_deleted">已删除</string>
+
+    <!-- Guard -->
+    <string name="guard_title">反吸血防护</string>
+    <string name="guard_subtitle">%1$d 个节点 · %2$d 条封禁</string>
+    <string name="guard_static_rules">静态规则库：%1$d 条网段（%2$d 个订阅）</string>
+    <string name="guard_tab_peers">节点（%1$d）</string>
+    <string name="guard_tab_bans">封禁（%1$d）</string>
+
+    <string name="guard_empty_title">暂无封禁记录</string>
+
+    <string name="guard_peers_empty_title">暂无已连接节点</string>
+    <string name="guard_peers_empty_subtitle">下载或做种时连接的 Peer 会显示在这里。</string>
+    <string name="guard_rule_all">全部</string>
+    <string name="guard_rule_blacklist">客户端黑名单</string>
+    <string name="guard_rule_progress">进度作弊</string>
+    <string name="guard_rule_multidial">多拨群控</string>
+    <string name="guard_rule_other">其他</string>
+    <string name="guard_banned_at">封禁时间：%1$s</string>
+    <string name="guard_expires_at">过期时间：%1$s</string>
+    <string name="guard_expires_permanent">过期时间：永久</string>
+    <string name="peer_seed_badge">做种</string>
+    <string name="peer_unknown_client">未知客户端</string>
+    <string name="peer_regressed_badge">进度倒退</string>
+    <string name="peer_total_ip_meta">累计对该 IP 上传：%1$s · 重连：%2$d 次</string>
+    <string name="detail_peers_section">已连接节点（%1$d）</string>
+
+    <!-- Torrent Detail -->
+    <string name="detail_not_found">未找到该任务</string>
+    <string name="detail_section_transfer">传输与速率窗口</string>
+    <string name="detail_dl_windows">下载 10s / 1m</string>
+    <string name="detail_ul_windows">上传 10s / 1m / 5m</string>
+    <string name="detail_uploaded_downloaded">已上传 / 已下载</string>
+    <string name="detail_age_seed_idle">存活 / 做种 / 空闲</string>
+    <string name="detail_pieces">分块</string>
+    <string name="detail_pieces_value">%1$d / %2$d（待校验 %3$d）</string>
+    <string name="detail_peers">节点</string>
+    <string name="detail_peers_value">活跃连接 %1$d · 不重复地址 %2$d · 半开连接 %3$d · 做种连接 %4$d</string>
+    <string name="detail_section_metadata">元数据</string>
+    <string name="detail_feed">订阅源</string>
+    <string name="detail_directory">目录</string>
+    <string name="detail_anime">番剧</string>
+    <string name="detail_fansub_episode">字幕组 / 集数</string>
+    <string name="detail_format">格式</string>
+    <string name="detail_tags">标签</string>
+    <string name="detail_section_facts">Facts</string>
+    <string name="detail_files_count">文件（%1$d）</string>
+    <string name="detail_patch_facts_title">编辑 Facts JSON</string>
+    <string name="detail_patch_facts_hint">请输入 JSON 对象。保存会添加或替换同名顶层字段，未填写的字段会保留。</string>
+    <string name="detail_inspect_failed">获取任务详情失败</string>
+    <string name="detail_invalid_json">JSON 对象格式无效：%1$s</string>
+    <string name="detail_facts_updated">Facts 已更新</string>
+    <string name="detail_patch_failed">更新 Facts 失败</string>
+
+    <!-- Settings -->
+    <string name="settings_title">连接与偏好</string>
+    <string name="settings_encryption_note">凭据经 Android Keystore AES-GCM 加密保存。</string>
+    <string name="settings_mode_ssh">SSH 套接字</string>
+    <string name="settings_mode_http">直连 HTTP</string>
+    <string name="settings_ssh_section">SSH 主机与 Unix 套接字</string>
+    <string name="settings_ssh_host">主机 / IP</string>
+    <string name="settings_ssh_port">端口</string>
+    <string name="settings_ssh_user">用户名</string>
+    <string name="settings_ssh_socket_path">远端套接字路径</string>
+    <string name="settings_auth_label">认证方式</string>
+    <string name="settings_auth_private_key">私钥</string>
+    <string name="settings_auth_password">密码</string>
+    <string name="settings_private_key_label">OpenSSH / PEM 私钥</string>
+    <string name="settings_passphrase_label">私钥口令（可选）</string>
+    <string name="settings_password_label">SSH 密码</string>
+    <string name="settings_reset_host_keys">重置已信任的 SSH 主机密钥</string>
+    <string name="settings_http_section">直连 HTTP / HTTPS 地址</string>
+    <string name="settings_base_url">基础 URL</string>
+    <string name="settings_bearer_token">Bearer 令牌（可选）</string>
+    <string name="settings_http_security_note">不使用 SSH 时，建议通过 HTTPS 或私有组网（如 Tailscale/WireGuard）连接。</string>
+    <string name="settings_auto_refresh">自动刷新间隔（秒，0 表示手动）</string>
+    <string name="settings_testing">正在测试连接…</string>
+    <string name="settings_saved">连接设置已保存</string>
+    <string name="settings_fill_required">请填写所有必填项</string>
+    <string name="settings_test_success">连接成功：%1$d 个任务，%2$d 条封禁</string>
+    <string name="settings_test_failed">连接失败</string>
+    <string name="settings_known_hosts_cleared">已清空 SSH known_hosts</string>
+    <string name="settings_known_hosts_failed">清空 known_hosts 失败</string>
+    <string name="settings_language_label">语言</string>
+    <string name="language_system">跟随系统</string>
+    <string name="language_en">English</string>
+    <string name="language_zh_cn">简体中文</string>
+    <string name="action_reset">重置</string>
+    <string name="history_not_live">仅数据库记录，显示上次保存的状态</string>
+    <string name="history_load_failed">历史记录加载失败 · %1$s</string>
+    <string name="peers_load_failed">节点列表加载失败 · %1$s</string>
+    <string name="peer_connected_at">连接于 %1$s</string>
+    <string name="guard_unknown">服务端未报告防护状态</string>
+    <string name="guard_enabled">防护已开启</string>
+    <string name="guard_disabled">防护已关闭</string>
+    <string name="guard_dry_run">预演模式 · 不拦截连接</string>
+    <string name="guard_builtin_on">内置规则已开启</string>
+    <string name="guard_builtin_off">内置规则已关闭</string>
+    <string name="guard_search_peers">搜索 IP、客户端、任务名或哈希</string>
+    <string name="guard_search_bans">搜索 IP、规则或封禁原因</string>
+    <string name="guard_no_match">无匹配记录</string>
+    <string name="guard_updated">规则库更新于 %1$s</string>
+    <string name="detail_limits">限速 · 下载 / 上传</string>
+    <string name="rate_unlimited">不限速</string>
+    <string name="rate_unchanged">不变</string>
+    <string name="feeds_refresh_hint">立即检查新剧集</string>
+    <string name="feeds_empty">服务端未配置 RSS 订阅</string>
+    <string name="feed_counts">获取 %1$d 条 · 未处理 %2$d 条 · 新增 %3$d 个任务</string>
+    <string name="policy_dry_run_hint">查看 manage.expr 计划执行的动作</string>
+    <string name="settings_reset_confirm">将清除所有服务器的 SSH 主机密钥。下次连接时会重新信任首次收到的密钥。</string>
+    <string name="settings_show_key">显示私钥</string>
+    <string name="settings_hide_key">隐藏私钥</string>
+    <string name="settings_save_failed">保存设置失败 · %1$s</string>
+    <string name="settings_port_invalid">请输入 1 到 65535 之间的端口。</string>
+    <string name="settings_url_invalid">请输入 HTTP 或 HTTPS 地址，不含凭据、查询参数和片段。</string>
+    <string name="settings_interval_invalid">刷新间隔应为 0 到 300 秒。</string>
+    <string name="local_access_hint">如果通过 SSH 或 HTTP 连接局域网服务器，请允许访问附近的设备。</string>
+    <string name="local_access_grant">允许访问局域网</string>
+    <string name="guard_update_action">更新规则库</string>
+    <string name="guard_update_partial">有 %1$d 个订阅更新失败，继续使用可用规则。</string>
+    <string name="guard_update_success">规则库已更新 · %1$d 个网段</string>
+    <string name="guard_update_failed">更新规则库失败 · %1$s</string>
+    <string name="guard_tab_peers_pending">节点</string>
+    <string name="feed_deferred">暂缓 %1$d 条，后续刷新时重新评估</string>
+    <string name="state_waiting">等待磁盘空间</string>
+    <string name="action_preview_feeds">预演订阅</string>
+    <string name="feed_preview_hint">预演只检查规则。刷新会按规则添加下载任务。</string>
+    <string name="feed_plan_counts">预演 · 获取 %1$d 条 · 未处理 %2$d 条 · 预计新增 %3$d 个任务</string>
+    <string name="feed_preview_result">预演预计新增 %1$d 个任务，出错 %2$d 个订阅源</string>
+    <string name="local_access_settings_hint">如需连接局域网服务器，请前往系统应用设置，在“权限”中允许访问附近的设备。</string>
+    <string name="local_access_settings">前往系统应用设置</string>
+</resources>
